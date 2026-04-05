@@ -1,0 +1,67 @@
+{
+  "pairs": [
+    {
+      "name": "dog_cat",
+      "title": "Dog + Cat",
+      "kind": "provided",
+      "image1": "../data/dog.bmp",
+      "image2": "../data/cat.bmp",
+      "cutoff": 7,
+      "note": "Classic starter pair with strong near/far interpretation."
+    },
+    {
+      "name": "motorcycle_bicycle",
+      "title": "Motorcycle + Bicycle",
+      "kind": "provided",
+      "image1": "../data/motorcycle.bmp",
+      "image2": "../data/bicycle.bmp",
+      "cutoff": 7,
+      "note": "Side-profile vehicle pair with compatible silhouettes."
+    },
+    {
+      "name": "bird_plane",
+      "title": "Bird + Plane",
+      "kind": "provided",
+      "image1": "../data/bird.bmp",
+      "image2": "../data/plane.bmp",
+      "cutoff": 6,
+      "note": "Wing shapes align well while local details stay distinct."
+    },
+    {
+      "name": "fish_submarine",
+      "title": "Fish + Submarine",
+      "kind": "provided",
+      "image1": "../data/fish.bmp",
+      "image2": "../data/submarine.bmp",
+      "cutoff": 8,
+      "note": "Low frequencies preserve the fish body while the submarine edges survive up close."
+    },
+    {
+      "name": "marilyn_einstein",
+      "title": "Marilyn + Einstein",
+      "kind": "provided",
+      "image1": "../data/marilyn.bmp",
+      "image2": "../data/einstein.bmp",
+      "cutoff": 4,
+      "note": "Face pair where the expression swap is strongest at a smaller cutoff."
+    },
+    {
+      "name": "custom_faces",
+      "title": "Calm Portrait + Surprised Portrait",
+      "kind": "custom",
+      "image1": "custom_data/portrait_calm.png",
+      "image2": "custom_data/portrait_surprised.png",
+      "cutoff": 5,
+      "note": "Programmatically drawn aligned human portraits for a self-contained bonus pair."
+    },
+    {
+      "name": "custom_vehicles",
+      "title": "Tram + Sports Car",
+      "kind": "custom",
+      "image1": "custom_data/tram_profile.png",
+      "image2": "custom_data/sports_car_profile.png",
+      "cutoff": 6,
+      "note": "Programmatically drawn side-profile vehicles with shared wheel anchors."
+    }
+  ]
+}

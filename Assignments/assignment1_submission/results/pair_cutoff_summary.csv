@@ -1,0 +1,8 @@
+pair,kind,cutoff,note
+Dog + Cat,provided,7,Classic starter pair with strong near/far interpretation.
+Motorcycle + Bicycle,provided,7,Side-profile vehicle pair with compatible silhouettes.
+Bird + Plane,provided,6,Wing shapes align well while local details stay distinct.
+Fish + Submarine,provided,8,Low frequencies preserve the fish body while the submarine edges survive up close.
+Marilyn + Einstein,provided,4,Face pair where the expression swap is strongest at a smaller cutoff.
+Calm Portrait + Surprised Portrait,custom,5,Programmatically drawn aligned human portraits for a self-contained bonus pair.
+Tram + Sports Car,custom,6,Programmatically drawn side-profile vehicles with shared wheel anchors.

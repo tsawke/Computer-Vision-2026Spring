@@ -1,0 +1,5 @@
+case,kernel_shape,max_abs_error
+Grayscale 5x7 kernel,5x7,1.430511474609375e-06
+RGB 7x5 kernel,7x5,0.0
+RGB 1x9 Gaussian,1x9,0.0
+RGB 9x1 Gaussian,9x1,0.0
