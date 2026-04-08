@@ -1,6 +1,7 @@
 import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 
+
 def my_imfilter(image, filter):
     assert filter.shape[0] % 2 == 1
     assert filter.shape[1] % 2 == 1
@@ -36,6 +37,7 @@ def my_imfilter(image, filter):
         filtered_image = np.tensordot(windows, filter, axes=((3, 4), (0, 1)))
 
     return filtered_image.astype(image.dtype, copy=False)
+
 
 def create_hybrid_image(image1, image2, filter):
     assert image1.shape[0] == image2.shape[0]
