@@ -1,0 +1,10 @@
+scene,image1,image2,matches,verified_match_count,mutual_match_count,best_inlier_count,verified_inlier_ratio,accuracy,artifact_lines,artifact_eval
+Notre Dame,921919841_a30df938f2_o.jpg,4191453057_c86028ce1f_o.jpg,115,115,126,115,0.9127,0.84,notre_dame_lines.png,notre_dame_eval.png
+Capricho Gaudi,3872126052_0e08c5a830_o.jpg,3872129062_9a1b8c98d7_o.jpg,134,134,150,134,0.8933,,capricho_gaudi__3872126052_0e08c5a830_o__3872129062_9a1b8c98d7_o_lines.png,
+House,IMG_0485.JPG,IMG_0488.JPG,91,91,91,84,0.9231,,house__img_0485__img_0488_lines.png,
+Pantheon Paris,4872728253_3e73bd436b_o.jpg,5961334903_400148a5ff_o.jpg,118,118,118,92,0.7797,,pantheon_paris__4872728253_3e73bd436b_o__5961334903_400148a5ff_o_lines.png,
+Sacre Coeur,244081828_5d79175bf2_o.jpg,4120309668_8939f2c3c5_o.jpg,87,87,167,87,0.521,,sacre_coeur__244081828_5d79175bf2_o__4120309668_8939f2c3c5_o_lines.png,
+Sleeping Beauty Castle Paris,4893248701_f046f63c48_o.jpg,4893249735_46343d0dd2_o.jpg,300,300,921,300,1.0,,sleeping_beauty_castle_paris__4893248701_f046f63c48_o__4893249735_46343d0dd2_o_lines.png,
+Statue of Liberty,2937884760_9243191cf7_o.jpg,3056777454_f9d7c29923_o.jpg,54,54,88,54,0.6136,,statue_of_liberty__2937884760_9243191cf7_o__3056777454_f9d7c29923_o_lines.png,
+Mount Rushmore,7433804322_06c5620f13_o.jpg,7433805428_d356ca07a0_o.jpg,300,300,353,300,1.0,,mount_rushmore__7433804322_06c5620f13_o__7433805428_d356ca07a0_o_lines.png,
+Episcopal Gaudi,2878223423_791b00a2b2_o.jpg,3743214471_1b5bbfda98_o.jpg,65,65,65,42,0.6462,,episcopal_gaudi__2878223423_791b00a2b2_o__3743214471_1b5bbfda98_o_lines.png,

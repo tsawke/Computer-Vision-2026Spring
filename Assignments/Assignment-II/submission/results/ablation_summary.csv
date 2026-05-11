@@ -1,0 +1,5 @@
+variant,descriptor_mode,enable_anms,enable_geometric_verification,matches,verified_match_count,mutual_match_count,best_inlier_count,verified_inlier_ratio,accuracy
+patch_ratio,patch,False,False,104,104,104,0,0.0,0.33
+sift_ratio,sift,False,False,96,96,96,0,0.0,0.35
+sift_anms,sift,True,False,126,126,126,0,0.0,0.85
+sift_anms_geo,sift,True,True,115,115,126,115,0.9127,0.84
