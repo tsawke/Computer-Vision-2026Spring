@@ -1,0 +1,14 @@
+feature,color_weight,svm_accuracy,feature_dim
+bag_sift_plus_hsv,0.15,0.6606666666666666,528
+bag_sift_plus_hsv,0.3,0.676,528
+bag_sift_plus_hsv,0.5,0.6826666666666666,528
+bag_sift_plus_hsv,0.8,0.6886666666666666,528
+bag_sift_plus_hsv,1.0,0.694,528
+bag_sift_plus_hsv,1.25,0.696,528
+bag_sift_plus_hsv,1.5,0.6993333333333334,528
+bag_sift_plus_hsv,2.0,0.7033333333333334,528
+bag_sift_plus_hsv,2.5,0.704,528
+bag_sift_plus_hsv,3.0,0.708,528
+bag_sift_plus_hsv,4.0,0.7086666666666667,528
+bag_sift_plus_hsv,5.0,0.7073333333333334,528
+bag_sift_plus_hsv,7.0,0.7033333333333334,528
