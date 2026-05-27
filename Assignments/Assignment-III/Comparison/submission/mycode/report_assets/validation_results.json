@@ -1,0 +1,51 @@
+[
+  {
+    "nn_accuracy": 0.25,
+    "setting": "tiny_nn",
+    "svm_accuracy": null,
+    "time": 0.0,
+    "vocab_size": 0
+  },
+  {
+    "nn_accuracy": 0.4266666666666667,
+    "setting": "sift",
+    "svm_accuracy": 0.4033333333333333,
+    "time": 44.15962529182434,
+    "vocab_size": 10
+  },
+  {
+    "nn_accuracy": 0.49666666666666665,
+    "setting": "sift",
+    "svm_accuracy": 0.56,
+    "time": 44.32772469520569,
+    "vocab_size": 20
+  },
+  {
+    "nn_accuracy": 0.6133333333333333,
+    "setting": "sift",
+    "svm_accuracy": 0.6133333333333333,
+    "time": 52.2161865234375,
+    "vocab_size": 50
+  },
+  {
+    "nn_accuracy": 0.6033333333333334,
+    "setting": "sift",
+    "svm_accuracy": 0.67,
+    "time": 64.35537433624268,
+    "vocab_size": 100
+  },
+  {
+    "nn_accuracy": 0.6233333333333333,
+    "setting": "sift",
+    "svm_accuracy": 0.7166666666666667,
+    "time": 90.21571731567383,
+    "vocab_size": 200
+  },
+  {
+    "nn_accuracy": 0.6133333333333333,
+    "setting": "sift",
+    "svm_accuracy": 0.69,
+    "time": 141.18960976600647,
+    "vocab_size": 400
+  }
+]

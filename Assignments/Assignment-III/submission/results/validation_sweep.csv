@@ -1,0 +1,6 @@
+setting,vocab_size,bag_nn_accuracy,bag_svm_accuracy,num_train_per_category,num_val_per_category
+tiny_nn,0,0.23666666666666666,,80,20
+spatial_bag_sift,50,0.5166666666666667,0.5966666666666667,80,20
+spatial_bag_sift,100,0.55,0.6833333333333333,80,20
+spatial_bag_sift,200,0.6233333333333333,0.7033333333333334,80,20
+spatial_bag_sift,400,0.6066666666666667,0.7066666666666667,80,20

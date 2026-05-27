@@ -1,0 +1,29 @@
+{
+  "methods": {
+    "sift_nn": {
+      "accuracy": 0.636,
+      "classify_time": 3.9519920349121094,
+      "confusion": "/mnt/d/Desktop/26spring/cv/ass/ass3/submission/mycode/report_assets/sift_nn.png",
+      "feature_time": 78.12250399589539,
+      "vocab_shape": [
+        200,
+        128
+      ],
+      "vocab_time": 0.0
+    },
+    "sift_svm": {
+      "accuracy": 0.6933333333333334,
+      "classify_time": 1.1765542030334473,
+      "confusion": "/mnt/d/Desktop/26spring/cv/ass/ass3/submission/mycode/report_assets/sift_svm.png",
+      "feature_time": 0.0
+    },
+    "tiny_nn": {
+      "accuracy": 0.23133333333333334,
+      "classify_time": 0.0881490707397461,
+      "confusion": "/mnt/d/Desktop/26spring/cv/ass/ass3/submission/mycode/report_assets/tiny_nn.png",
+      "feature_time": 23.454176425933838
+    }
+  },
+  "num_per_category": 100,
+  "vocab_size": 200
+}
