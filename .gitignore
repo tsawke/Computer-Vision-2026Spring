@@ -62,3 +62,9 @@ Assignments/Assignment-II/original_files/extra_data.zip
 /Project/speaker_script_zh.pdf
 /new_students.xlsx
 /计算机系集群资源开设账户申请_CS308计算机视觉.xlsx
+
+# Keep the original files and cached copies local
+*.pyc
+/Assignments/Assignment-II/Assignment 2.docx
+/Assignments/Assignment-II/original_files/Assignment 2.docx
+/Midterm/论文清单综合研读报告.docx
