@@ -1,0 +1,145 @@
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm 16mm;
+
+  @bottom-center {
+    content: counter(page);
+    color: #5b6570;
+    font-family: "Helvetica Neue", "Arial", sans-serif;
+    font-size: 9pt;
+  }
+}
+
+html {
+  color: #111418;
+  font-size: 10.5pt;
+}
+
+body {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Georgia", serif;
+  line-height: 1.42;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #12263a;
+  font-family: "Helvetica Neue", "Arial", sans-serif;
+  line-height: 1.2;
+  page-break-after: avoid;
+}
+
+h1 {
+  font-size: 21pt;
+  margin: 0 0 10pt;
+}
+
+h2 {
+  border-bottom: 1.4pt solid #d9e1e8;
+  font-size: 15pt;
+  margin: 16pt 0 8pt;
+  padding-bottom: 3pt;
+}
+
+h3 {
+  font-size: 12pt;
+  margin: 12pt 0 6pt;
+}
+
+p,
+li {
+  orphans: 3;
+  widows: 3;
+}
+
+p,
+ul,
+ol,
+table {
+  margin: 0 0 9pt;
+}
+
+ul,
+ol {
+  padding-left: 20pt;
+}
+
+blockquote {
+  background: #f6f8fa;
+  border-left: 3pt solid #9db0c3;
+  margin: 10pt 0 12pt;
+  padding: 8pt 10pt;
+}
+
+code {
+  background: #f3f5f7;
+  border-radius: 3pt;
+  font-family: "SFMono-Regular", "Menlo", "Monaco", monospace;
+  font-size: 9pt;
+  padding: 0.08rem 0.25rem;
+}
+
+pre {
+  background: #f3f5f7;
+  border: 0.8pt solid #d8dee6;
+  border-radius: 4pt;
+  overflow-wrap: anywhere;
+  padding: 8pt;
+}
+
+img {
+  display: block;
+  height: auto;
+  margin: 6pt auto 10pt;
+  max-width: 94%;
+}
+
+figure.report-figure {
+  margin: 10pt auto 14pt;
+  page-break-inside: avoid;
+}
+
+figure.report-figure-medium {
+  width: 78%;
+}
+
+figure.report-figure-wide {
+  width: 90%;
+}
+
+figure.report-figure figcaption {
+  font-size: 9pt;
+  font-style: italic;
+  margin-top: 5pt;
+  text-align: left;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 9pt;
+  page-break-inside: avoid;
+  width: 100%;
+}
+
+thead {
+  background: #eef3f7;
+}
+
+th,
+td {
+  border: 0.6pt solid #c6d0da;
+  padding: 4pt 5pt;
+  vertical-align: top;
+}
+
+th {
+  font-family: "Helvetica Neue", "Arial", sans-serif;
+  font-weight: 600;
+}
+
+hr {
+  border: 0;
+  border-top: 1pt solid #d9e1e8;
+  margin: 14pt 0;
+}

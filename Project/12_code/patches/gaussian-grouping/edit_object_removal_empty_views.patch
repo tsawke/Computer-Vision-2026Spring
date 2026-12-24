@@ -1,0 +1,23 @@
+diff --git a/edit_object_removal.py b/edit_object_removal.py
+--- a/edit_object_removal.py
++++ b/edit_object_removal.py
+@@ -104,6 +104,7 @@ def render_set(model_path, name, iteration, views, gaussians, pipeline, backgrou
+     makedirs(colormask_path, exist_ok=True)
+     makedirs(gt_colormask_path, exist_ok=True)
+     makedirs(pred_obj_path, exist_ok=True)
++    rendered_frames = 0
+ 
+     for idx, view in enumerate(tqdm(views, desc="Rendering progress")):
+         results = render(view, gaussians, pipeline, background)
+@@ -124,6 +125,11 @@ def render_set(model_path, name, iteration, views, gaussians, pipeline, backgrou
+         gt = view.original_image[0:3, :, :]
+         torchvision.utils.save_image(rendering, os.path.join(render_path, '{0:05d}'.format(idx) + ".png"))
+         torchvision.utils.save_image(gt, os.path.join(gts_path, '{0:05d}'.format(idx) + ".png"))
++        rendered_frames += 1
++
++    if rendered_frames == 0:
++        print(f"No views found for split '{name}', skipping concat/video export.")
++        return
+ 
+     out_path = os.path.join(render_path[:-8],'concat')
+     makedirs(out_path,exist_ok=True)

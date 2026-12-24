@@ -1,0 +1,35 @@
+{
+  "group_id": "12",
+  "team_display": "anonymous (anonymous), anonymous (anonymous), anonymous (anonymous), anonymous (anonymous)",
+  "slides_footer": "anonymous (anonymous), anonymous (anonymous), anonymous (anonymous), anonymous (anonymous)",
+  "members": [
+    {
+      "name": "anonymous",
+      "sid": "anonymous",
+      "tasks": "the core local 3D Gaussian Splatting engineering and the self-captured custom scene (capture, COLMAP, local 10k training, and 3D removal), plus the main report writing and documentation",
+      "evidence": "internal",
+      "percent": 25
+    },
+    {
+      "name": "anonymous",
+      "sid": "anonymous",
+      "tasks": "the server/cluster environment (the L40 vs 2080 Ti CUDA-path split), baseline reproduction on all three LERF-Mask scenes, the official IoU / boundary-IoU evaluation, and the metric tables",
+      "evidence": "internal",
+      "percent": 25
+    },
+    {
+      "name": "anonymous",
+      "sid": "anonymous",
+      "tasks": "the cross-view object-ID aggregation enhancement and ablation, and the downstream 3D editing (removal / inpaint with the empty-test fix) on the public scenes",
+      "evidence": "internal",
+      "percent": 25
+    },
+    {
+      "name": "anonymous",
+      "sid": "anonymous",
+      "tasks": "supplementary media assembly, qualitative figure exports, slide rendering, and the final packaging, validation, and submission-checklist work",
+      "evidence": "internal",
+      "percent": 25
+    }
+  ]
+}

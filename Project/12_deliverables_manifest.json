@@ -1,0 +1,22 @@
+{
+  "group_id": "12",
+  "commit": "d79b0b8",
+  "skip_audit": false,
+  "artifacts": {
+    "report_pdf": {
+      "path": "D:\\workspace\\Computer-Vision-2026Spring\\Project\\12_code\\submission\\dist\\12_final.pdf",
+      "bytes": 49962604,
+      "sha256": "08a90fd4475eb3767c4532fb8eafb1faea6da95149addf4bfd58c2168a140d08"
+    },
+    "supplementary_zip": {
+      "path": "D:\\workspace\\Computer-Vision-2026Spring\\Project\\12_code\\submission\\dist\\12_sup.zip",
+      "bytes": 333839885,
+      "sha256": "d3b9e904d080c4c2cf4ea44239ee78b023dba9f0eec73d809e8a3b24982d3ef4"
+    },
+    "code_zip": {
+      "path": "D:\\workspace\\Computer-Vision-2026Spring\\Project\\12_code\\submission\\dist\\12_code.zip",
+      "bytes": 157901325,
+      "sha256": "d0e036df46c1f5fb0420b55cfff11ed4669c73401cff336064a2e984f1d5d47d"
+    }
+  }
+}

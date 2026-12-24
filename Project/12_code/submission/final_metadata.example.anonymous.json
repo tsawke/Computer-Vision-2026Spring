@@ -1,0 +1,35 @@
+{
+  "group_id": "group42",
+  "team_display": "Alice Chen (anonymous), Bob Li (23456789), Carol Wang (34567890), David Zhang (45678901)",
+  "slides_footer": "Alice Chen (anonymous), Bob Li (23456789), Carol Wang (34567890), David Zhang (45678901)",
+  "members": [
+    {
+      "name": "Alice Chen",
+      "sid": "anonymous",
+      "tasks": "environment setup, baseline reproduction, and server/tooling checkpoints",
+      "evidence": "configs/environment.yml; scripts/package_code_zip.sh; R002-R004",
+      "percent": 25
+    },
+    {
+      "name": "Bob Li",
+      "sid": "23456789",
+      "tasks": "downstream editing recovery and qualitative figure export",
+      "evidence": "R008-R010; figures/stage4/*",
+      "percent": 25
+    },
+    {
+      "name": "Carol Wang",
+      "sid": "34567890",
+      "tasks": "Stage-5 enhancement, ablation, and quantitative analysis",
+      "evidence": "R012; figures/stage5/h3_multiview/*; scripts/server/h3_multiview_selection_eval.py",
+      "percent": 25
+    },
+    {
+      "name": "David Zhang",
+      "sid": "45678901",
+      "tasks": "custom-scene tooling, report/slides drafting, and final packaging support",
+      "evidence": "scripts/server/stage6_custom_scene_pipeline.sh; submission/report_draft.md; submission/slides_draft.md",
+      "percent": 25
+    }
+  ]
+}

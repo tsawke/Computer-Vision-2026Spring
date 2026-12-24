@@ -1,0 +1,9 @@
+{
+  "group_id": "12",
+  "packaged_commit": "not-required-by-course",
+  "packaged_commit_short": "not-required",
+  "source_mode": "filesystem_snapshot",
+  "tracked_state": "not-required-by-course",
+  "allow_dirty_tracked": false,
+  "packaged_from_ref": "Project/12_code"
+}

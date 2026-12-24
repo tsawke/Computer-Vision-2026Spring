@@ -1,0 +1,479 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{array}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{GoodGreen}{RGB}{22,163,74}
+\definecolor{WarnOrange}{RGB}{217,119,6}
+\definecolor{DeepBlue}{RGB}{30,64,175}
+\definecolor{SoftGray}{RGB}{71,85,105}
+\definecolor{LineGray}{RGB}{209,213,219}
+\definecolor{SoftBlue}{RGB}{234,242,255}
+\definecolor{SoftGreen}{RGB}{232,247,242}
+\definecolor{SoftAmber}{RGB}{255,244,223}
+\definecolor{SoftRed}{RGB}{254,235,235}
+
+\colorlet{accent}{DeepBlue}
+\colorlet{accent2}{GoodGreen}
+\colorlet{warn}{WarnOrange}
+\colorlet{muted}{SoftGray}
+\colorlet{linegray}{LineGray}
+\colorlet{softblue}{SoftBlue}
+\colorlet{softgreen}{SoftGreen}
+\colorlet{softamber}{SoftAmber}
+\colorlet{softred}{SoftRed}
+
+\setbeamercolor{structure}{fg=DeepBlue}
+\setbeamercolor{alerted text}{fg=WarnOrange}
+\setbeamerfont{title}{series=\bfseries}
+\setbeamerfont{frametitle}{series=\bfseries}
+
+\newcommand{\kicker}[1]{\vspace{-0.15cm}{\small\textcolor{DeepBlue}{\bfseries #1}}\vspace{0.1cm}}
+\newcommand{\claim}[1]{{\large\bfseries #1}\par\vspace{0.25cm}}
+\newcommand{\support}[1]{{\small\textcolor{SoftGray}{#1}}}
+\newcommand{\metric}[2]{\begin{tabular}{@{}c@{}}{\large\bfseries\textcolor{DeepBlue}{#1}}\\[-0.15em]{\scriptsize\textcolor{SoftGray}{#2}}\end{tabular}}
+\newcommand{\tightitem}{\setlength\itemsep{0.28em}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title[Gaussian Grouping]{Object-Level Segmentation and Editing in 3D Gaussian Splatting}
+\subtitle{Reproduction, downstream editing, and a fair cross-view enhancement}
+\author{*** \and *** \and *** \and ***}
+\institute{CS308 Computer Vision (2026 Spring) \textperiodcentered{} Final Project, Topic 5}
+\date{June 21, 2026}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Slide 1
+\begin{frame}[plain]
+  \titlepage
+  \begin{center}
+    \support{*** (***) \textperiodcentered{} *** (***)
+      \textperiodcentered{} *** (***) \textperiodcentered{} *** (***)}\\[0.2cm]
+    \support{Gaussian Grouping (ECCV 2024) \textperiodcentered{} LERF-Mask benchmark
+      \textperiodcentered{} self-captured 3D scene}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 2
+\begin{frame}{Task and Motivation}
+  \kicker{From rendering a scene to understanding the objects inside it}
+  \claim{3D Gaussian Splatting is fast and photorealistic --- but a raw scene is a ``soup''
+    of primitives with no notion of objects.}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{What we want}
+      \begin{itemize}\tightitem
+        \item Ask ``which Gaussians are the red apple?''
+        \item Select, remove, and inpaint a single object
+        \item Keep object identity consistent across views
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Why it is hard}
+      \begin{itemize}\tightitem
+        \item Supervision is noisy 2D pseudo-labels
+        \item Selection is brittle across viewpoints
+        \item Editing \emph{amplifies} segmentation errors
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \support{Gaussian Grouping [Ye et al., ECCV 2024] lifts 2D pseudo-labels into grouped 3D
+    Gaussians so the scene becomes editable at the object level.}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 3
+\begin{frame}{Our Four Deliverables}
+  \kicker{Reproduction first, then one honest extension, then real data}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{1. Reproduce}
+        Gaussian Grouping baseline on all three LERF-Mask scenes, within $\approx$1 mIoU
+        point of the paper.
+      \end{block}
+      \begin{block}{2. Validate editing}
+        Official object removal + inpainting on \code{bear} and \code{kitchen}; fix a
+        cluster-specific bug.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{3. Fair enhancement}
+        Cross-view object-ID aggregation, reusing frozen checkpoints --- \textbf{no
+        retraining}.
+      \end{block}
+      \begin{block}{4. Custom data end-to-end}
+        Self-captured scene: capture $\to$ COLMAP $\to$ pseudo-labels $\to$ local 10k
+        training $\to$ 3D removal.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 4
+\begin{frame}{Baseline Pipeline (faithful to Gaussian Grouping)}
+  \kicker{Pseudo-labels $\to$ grouped Gaussians $\to$ identity render $\to$ prompt selection $\to$ editing}
+  \vspace{0.2cm}
+  \begin{center}
+  \begin{tikzpicture}[
+      node distance=0.45cm and 0.55cm,
+      box/.style={rounded corners=3pt, draw=linegray, line width=0.8pt, align=center,
+        font=\scriptsize, minimum height=1.05cm, text width=2.0cm, inner sep=3pt},
+      arr/.style={-{Stealth[length=2mm]}, draw=DeepBlue, line width=0.9pt}]
+    \node[box, fill=softblue]  (a) {2D pseudo-labels\\ \support{SAM + DEVA}};
+    \node[box, fill=softgreen, right=of a] (b) {Grouped 3D\\ Gaussians\\ \support{30k train}};
+    \node[box, fill=softgreen, right=of b] (c) {Per-view\\ identity render};
+    \node[box, fill=softamber, right=of c] (d) {Text-prompt\\ ID selection\\ \support{Grounded-SAM}};
+    \node[box, fill=softblue,  right=of d] (e) {Object edit\\ \support{removal /\\ inpaint}};
+    \draw[arr] (a) -- (b);
+    \draw[arr] (b) -- (c);
+    \draw[arr] (c) -- (d);
+    \draw[arr] (d) -- (e);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.1cm}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \support{\textbf{Cluster reality (reproducibility):}}
+      \begin{itemize}\tightitem
+        \item \code{train.py}/\code{render.py} on \textbf{L40} (multi-arch rebuild)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}\tightitem
+        \item \code{render\_lerf\_mask.py} on \textbf{gpu022} (RTX 2080 Ti) ---
+          L40 could not JIT \code{compute\_89}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 5
+\begin{frame}{Environment and Hardware}
+  \kicker{Primary work ran on a local laptop; the cluster was support only}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Local laptop --- primary environment}
+        \begin{itemize}\tightitem
+          \item GPU: \textbf{RTX 5070 Ti Laptop} (\code{sm\_120}, cc 12.0)
+          \item PyTorch \textbf{2.10.0+cu128}, CUDA \textbf{12.8} nvcc
+          \item conda env \code{cv}, Python 3.11; VS Build Tools 2022
+          \item Custom CUDA-extension compatibility patch (tracked)
+          \item \textbf{Ran:} custom-scene COLMAP, local 10k training,
+            render, 3D removal, and all report / slide / figure builds
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Server cluster --- public-scene support}
+        \begin{itemize}\tightitem
+          \item \textbf{L40:} baseline \code{train.py} / \code{render.py}
+            (multi-arch rebuild)
+          \item \textbf{RTX 2080 Ti} (\code{gpu022}): \code{render\_lerf\_mask.py}
+            + LERF-Mask eval
+          \item Reason: L40 could not JIT \code{compute\_89} for the eval script
+        \end{itemize}
+      \end{block}
+      \vspace{0.1cm}
+      \support{Torch 1.12.1 / CUDA 11.3 on the cluster; everything else local.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 6
+\begin{frame}{Baseline Reproduction}
+  \kicker{Close enough to the paper to support fair follow-on analysis}
+  \vspace{0.2cm}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Scene} & \textbf{Our mIoU} & \textbf{Our mBIoU} & \textbf{Paper ref. (approx.)} \\
+    \midrule
+    figurines & 0.6880 & 0.6681 & 0.697 / 0.679 \\
+    ramen     & 0.7745 & 0.6913 & 0.770 / 0.687 \\
+    teatime   & 0.7073 & 0.6690 & 0.717 / 0.661 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}\tightitem
+    \item All three scenes within $\approx$1 mIoU point of the published references.
+    \item A \emph{credible} baseline, not a fragile partial reproduction.
+    \item Evidence: tracked runs \code{R002}, \code{R003}, \code{R004}.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 6
+\begin{frame}{Where It Fails: a Predeclared Failure Subset}
+  \kicker{Declared \emph{before} the enhancement to avoid cherry-picking}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \begin{tabular}{llc}
+        \toprule
+        \textbf{Scene} & \textbf{Prompt} & \textbf{IoU} \\
+        \midrule
+        figurines & red apple & \textcolor{WarnOrange}{0.0000} \\
+        ramen & wavy noodles in bowl & 0.1662 \\
+        teatime & cookies on a plate & 0.2227 \\
+        teatime & spoon handle & 0.0526 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \claim{Subset mean IoU = 0.1104}
+      \support{Criterion: baseline IoU $<$ 0.25.}\\[0.2cm]
+      \support{The dominant failure is \code{figurines/red apple} at exactly \textbf{0.0} ---
+        a textbook single-view selection miss.}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \support{Per-prompt values are the exact weak rows from the same baseline runs
+    \code{R002}--\code{R004}.}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 7
+\begin{frame}{Our Enhancement: Cross-View Object-ID Aggregation}
+  \kicker{Fix the \emph{selection}, not the model}
+  \claim{The 3D identity field is already multi-view consistent --- only the prompt
+    \emph{selection} is single-view.}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Baseline selection}
+      \begin{itemize}\tightitem
+        \item Grounded-SAM on \textbf{one} reference view
+        \item Propagate that ID to all views
+        \item One unlucky view $\Rightarrow$ IoU 0.0
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Our post-hoc fix}
+      \begin{itemize}\tightitem
+        \item Collect candidate IDs from \textbf{every} view
+        \item Aggregate: \code{union\_all\_views}, \code{vote\_ge2}, \code{majority}
+        \item Reuse frozen checkpoints + same evaluator
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \support{Only the 4 failure-query masks are regenerated and reinserted into \emph{copied}
+    baseline roots --- any gain is attributable to selection robustness alone.}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 8
+\begin{frame}{Enhancement Result}
+  \kicker{Failure-subset repair without retraining}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{center}
+        \metric{0.1104 $\to$ 0.2640}{failure-subset mean IoU}\\[0.5cm]
+        \metric{+139.1\%}{relative IoU gain}\\[0.5cm]
+        \metric{0.0 $\to$ 0.6473}{figurines / red apple}
+      \end{center}
+      \vspace{0.2cm}
+      \support{Harder target was $\geq$ 0.1375 --- cleared honestly. Evidence: run
+        \code{R012}.}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]%
+        {../figures/stage5/h3_multiview/figurines_red_apple_union_all_views_grid.png}
+      \begin{center}\support{\code{union\_all\_views} repairs the catastrophic red-apple miss.}\end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 9
+\begin{frame}{Ablation and Honesty}
+  \kicker{The gain is targeted, not universal}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Policy} & \textbf{red apple} & \textbf{spoon handle} & \textbf{subset mean IoU} \\
+    \midrule
+    Baseline & 0.0000 & 0.0526 & 0.1104 \\
+    \code{union\_all\_views} & 0.6473 & 0.0526 & \textbf{0.2640} \\
+    \code{vote\_ge2} & 0.6473 & \textcolor{WarnOrange}{0.0000} & 0.2591 \\
+    \code{majority} & 0.6473 & \textcolor{WarnOrange}{0.0000} & 0.2591 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.25cm}
+  \begin{itemize}\tightitem
+    \item \code{vote\_ge2} / \code{majority} lose the thin \code{spoon handle} prompt.
+    \item \code{cookies on a plate} regresses slightly under union (0.2227 $\to$ 0.1898).
+    \item This is why we scope the claim to the \textbf{declared failure subset} (run \code{R012}).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 10
+\begin{frame}{Full-Scene Side Effects}
+  \kicker{An honest, fair evaluation surfaces the mixed full-set story}
+  \begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Scene} & \textbf{Baseline mIoU/mBIoU} & \textbf{Improved mIoU/mBIoU} & \textbf{Delta} \\
+    \midrule
+    figurines & 0.6880 / 0.6681 & 0.7804 / 0.7458 & \textcolor{GoodGreen}{strong $+$} \\
+    ramen     & 0.7745 / 0.6913 & 0.7745 / 0.6913 & unchanged \\
+    teatime   & 0.7073 / 0.6690 & 0.7040 / 0.6663 & \textcolor{WarnOrange}{small $-$} \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}\tightitem
+    \item Repairing \code{red apple} lifts the whole \code{figurines} scene strongly.
+    \item The same union rule slightly hurts \code{teatime}: useful, but not uniformly positive.
+    \item No retraining and no evaluator change between arms (run \code{R012}).
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 11
+\begin{frame}{Downstream Editing: Removal and Inpainting}
+  \kicker{We also validated the official edit path --- and fixed a cluster bug}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]%
+        {../figures/stage4/bear/bear_before_after_grid.png}
+      \begin{center}\support{\code{bear} removal (R008)}\end{center}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]%
+        {../figures/stage4/bear_inpaint/bear_inpaint_before_after_grid.png}
+      \begin{center}\support{\code{bear} inpaint (R010)}\end{center}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \includegraphics[width=\linewidth,height=0.42\textheight,keepaspectratio]%
+        {../figures/stage4/kitchen/kitchen_before_after_grid.png}
+      \begin{center}\support{\code{kitchen} removal (R009)}\end{center}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \support{Bug fix: the official scripts assumed a non-empty test split when assembling
+    video output. We made concat/video export safe under empty splits --- otherwise an
+    output-assembly bug would masquerade as a model failure.}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 12
+\begin{frame}{Custom Scene: Real Data, End-to-End}
+  \kicker{Phone capture $\to$ COLMAP $\to$ pseudo-labels $\to$ local 10k training $\to$ 3D removal}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \includegraphics[width=\linewidth,height=0.5\textheight,keepaspectratio]%
+        {../figures/stage6_custom/custom_colmap_reconstruction_status.png}
+      \begin{center}\support{COLMAP sparse reconstruction}\end{center}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{center}
+        \metric{213 / 213}{images registered (1.0000)}\\[0.35cm]
+        \metric{0.7127 px}{mean reprojection error}\\[0.35cm]
+        \metric{28.05 dB}{train PSNR @ 10k}\\[0.35cm]
+        \metric{365,305}{Gaussians}
+      \end{center}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \support{RTX 5070 Ti, PyTorch 2.10.0+cu128, CUDA 12.8. Gates \code{R006}, \code{R007},
+    \code{R013}.}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 13
+\begin{frame}{Custom Scene: Segmentation and 3D Removal}
+  \kicker{A real 3D edit, with honestly reported artifacts}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]%
+        {../figures/stage6_custom/custom_3d_training_segmentation_grid.png}
+      \begin{center}\support{10k render + predicted red-can masks}\end{center}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]%
+        {../figures/stage6_custom/custom_3d_removal_before_after_grid.png}
+      \begin{center}\support{red-can 3D removal (before / after)}\end{center}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \support{Removal deletes the grouped Gaussians (class id 1, threshold 0.3). Residual blur /
+    holes near the can footprint are a real limitation, not hidden.}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 14
+\begin{frame}{Metrics and Reproducibility}
+  \kicker{Every number maps to a tracked run ID}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Metrics}
+      \begin{itemize}\tightitem
+        \item \textbf{mIoU / mBIoU} --- segmentation \& boundary quality
+        \item \textbf{Relative IoU gain} --- size of the repair
+        \item \textbf{PSNR / L1} --- custom reconstruction
+        \item \textbf{COLMAP} reg. ratio, points, reproj. error
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Traceability}
+      \begin{itemize}\tightitem
+        \item Baseline: \code{R002}--\code{R004}
+        \item Downstream: \code{R008}--\code{R010}
+        \item Enhancement: \code{R012}
+        \item Custom scene: \code{R006}, \code{R007}, \code{R013}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \support{Same evaluator across baseline and improved arms --- no evaluator change between
+    comparisons.}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 15
+\begin{frame}{Limitations and Next Steps}
+  \kicker{What we did \emph{not} solve}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Limitations}
+      \begin{itemize}\tightitem
+        \item Enhancement is targeted, not universal (\code{teatime} slightly regresses)
+        \item Thin structures (\code{spoon handle}) stay hard
+        \item Custom 3D removal is artifact-prone
+        \item \code{kitchen} inpainting left as follow-up
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Next steps}
+      \begin{itemize}\tightitem
+        \item Full 30k schedule on the custom scene
+        \item Inpainting follow-on for custom removal
+        \item Confidence-weighted (not hard-union) selection
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 16
+\begin{frame}{Summary}
+  \kicker{Reproduction + editing + a fair gain + real custom 3DGS validation}
+  \vspace{0.2cm}
+  \begin{center}
+    \metric{$\approx$1 pt}{baseline gap to paper} \hspace{0.6cm}
+    \metric{+139.1\%}{failure-subset IoU} \hspace{0.6cm}
+    \metric{213/213}{custom COLMAP}\\[0.7cm]
+    \metric{2 scenes}{removal + inpaint} \hspace{0.6cm}
+    \metric{28.05 dB}{custom 10k PSNR} \hspace{0.6cm}
+    \metric{4}{tracked deliverables}
+  \end{center}
+  \vspace{0.5cm}
+  \begin{center}
+    \claim{Thank you --- questions?}
+    \support{Equal contribution --- 25\% each \quad\textbar\quad *** \textperiodcentered{}
+      *** \textperiodcentered{} *** \textperiodcentered{} ***}
+  \end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,417 @@
+{
+  "scene_prompts": {
+    "figurines": [
+      "red apple"
+    ],
+    "ramen": [
+      "wavy noodles in bowl"
+    ],
+    "teatime": [
+      "cookies on a plate",
+      "spoon handle"
+    ]
+  },
+  "output_root": "output/h3_multiview_selection_eval",
+  "policy_scene_roots": {
+    "union_all_views": {
+      "figurines": "output/h3_multiview_selection_eval/assembled/union_all_views/figurines",
+      "ramen": "output/h3_multiview_selection_eval/assembled/union_all_views/ramen",
+      "teatime": "output/h3_multiview_selection_eval/assembled/union_all_views/teatime"
+    },
+    "vote_ge2": {
+      "figurines": "output/h3_multiview_selection_eval/assembled/vote_ge2/figurines",
+      "ramen": "output/h3_multiview_selection_eval/assembled/vote_ge2/ramen",
+      "teatime": "output/h3_multiview_selection_eval/assembled/vote_ge2/teatime"
+    },
+    "majority": {
+      "figurines": "output/h3_multiview_selection_eval/assembled/majority/figurines",
+      "ramen": "output/h3_multiview_selection_eval/assembled/majority/ramen",
+      "teatime": "output/h3_multiview_selection_eval/assembled/majority/teatime"
+    }
+  },
+  "aggregate_summary": {
+    "baseline": {
+      "failure_subset_mean_iou": 0.110404,
+      "failure_subset_mean_biou": 0.072961,
+      "failure_subset_prompt_count": 4,
+      "relative_gain_vs_baseline_iou": 0.0
+    },
+    "union_all_views": {
+      "failure_subset_mean_iou": 0.263984,
+      "failure_subset_mean_biou": 0.202212,
+      "failure_subset_prompt_count": 4,
+      "relative_gain_vs_baseline_iou": 1.391073
+    },
+    "vote_ge2": {
+      "failure_subset_mean_iou": 0.259064,
+      "failure_subset_mean_biou": 0.195768,
+      "failure_subset_prompt_count": 4,
+      "relative_gain_vs_baseline_iou": 1.346509
+    },
+    "majority": {
+      "failure_subset_mean_iou": 0.259064,
+      "failure_subset_mean_biou": 0.195768,
+      "failure_subset_prompt_count": 4,
+      "relative_gain_vs_baseline_iou": 1.346509
+    }
+  },
+  "scenes": {
+    "figurines": {
+      "baseline": {
+        "full_scene": {
+          "overall_mean_iou": 0.687981,
+          "overall_mean_biou": 0.668111
+        },
+        "per_prompt": {
+          "red apple": {
+            "iou": 0.0,
+            "biou": 0.0
+          }
+        },
+        "failure_subset_mean_iou": 0.0,
+        "failure_subset_mean_biou": 0.0
+      },
+      "prompt_debug": {
+        "red apple": {
+          "per_view_ids": [
+            {
+              "view_idx": 0,
+              "ids": []
+            },
+            {
+              "view_idx": 1,
+              "ids": [
+                1
+              ]
+            },
+            {
+              "view_idx": 2,
+              "ids": [
+                1
+              ]
+            },
+            {
+              "view_idx": 3,
+              "ids": [
+                1
+              ]
+            }
+          ],
+          "policy_selected_ids": {
+            "union_all_views": [
+              1
+            ],
+            "vote_ge2": [
+              1
+            ],
+            "majority": [
+              1
+            ]
+          }
+        }
+      },
+      "policies": {
+        "union_all_views": {
+          "full_scene": {
+            "overall_mean_iou": 0.780448,
+            "overall_mean_biou": 0.745805
+          },
+          "per_prompt": {
+            "red apple": {
+              "iou": 0.647272,
+              "biou": 0.543861
+            }
+          },
+          "failure_subset_mean_iou": 0.647272,
+          "failure_subset_mean_biou": 0.543861
+        },
+        "vote_ge2": {
+          "full_scene": {
+            "overall_mean_iou": 0.780448,
+            "overall_mean_biou": 0.745805
+          },
+          "per_prompt": {
+            "red apple": {
+              "iou": 0.647272,
+              "biou": 0.543861
+            }
+          },
+          "failure_subset_mean_iou": 0.647272,
+          "failure_subset_mean_biou": 0.543861
+        },
+        "majority": {
+          "full_scene": {
+            "overall_mean_iou": 0.780448,
+            "overall_mean_biou": 0.745805
+          },
+          "per_prompt": {
+            "red apple": {
+              "iou": 0.647272,
+              "biou": 0.543861
+            }
+          },
+          "failure_subset_mean_iou": 0.647272,
+          "failure_subset_mean_biou": 0.543861
+        }
+      }
+    },
+    "ramen": {
+      "baseline": {
+        "full_scene": {
+          "overall_mean_iou": 0.774539,
+          "overall_mean_biou": 0.691299
+        },
+        "per_prompt": {
+          "wavy noodles in bowl": {
+            "iou": 0.166241,
+            "biou": 0.117559
+          }
+        },
+        "failure_subset_mean_iou": 0.166241,
+        "failure_subset_mean_biou": 0.117559
+      },
+      "prompt_debug": {
+        "wavy noodles in bowl": {
+          "per_view_ids": [
+            {
+              "view_idx": 0,
+              "ids": [
+                28,
+                108
+              ]
+            },
+            {
+              "view_idx": 1,
+              "ids": [
+                28,
+                108
+              ]
+            },
+            {
+              "view_idx": 2,
+              "ids": [
+                28,
+                108
+              ]
+            },
+            {
+              "view_idx": 3,
+              "ids": [
+                28,
+                108
+              ]
+            }
+          ],
+          "policy_selected_ids": {
+            "union_all_views": [
+              28,
+              108
+            ],
+            "vote_ge2": [
+              28,
+              108
+            ],
+            "majority": [
+              28,
+              108
+            ]
+          }
+        }
+      },
+      "policies": {
+        "union_all_views": {
+          "full_scene": {
+            "overall_mean_iou": 0.774539,
+            "overall_mean_biou": 0.691299
+          },
+          "per_prompt": {
+            "wavy noodles in bowl": {
+              "iou": 0.166241,
+              "biou": 0.117559
+            }
+          },
+          "failure_subset_mean_iou": 0.166241,
+          "failure_subset_mean_biou": 0.117559
+        },
+        "vote_ge2": {
+          "full_scene": {
+            "overall_mean_iou": 0.774539,
+            "overall_mean_biou": 0.691299
+          },
+          "per_prompt": {
+            "wavy noodles in bowl": {
+              "iou": 0.166241,
+              "biou": 0.117559
+            }
+          },
+          "failure_subset_mean_iou": 0.166241,
+          "failure_subset_mean_biou": 0.117559
+        },
+        "majority": {
+          "full_scene": {
+            "overall_mean_iou": 0.774539,
+            "overall_mean_biou": 0.691299
+          },
+          "per_prompt": {
+            "wavy noodles in bowl": {
+              "iou": 0.166241,
+              "biou": 0.117559
+            }
+          },
+          "failure_subset_mean_iou": 0.166241,
+          "failure_subset_mean_biou": 0.117559
+        }
+      }
+    },
+    "teatime": {
+      "baseline": {
+        "full_scene": {
+          "overall_mean_iou": 0.707255,
+          "overall_mean_biou": 0.66901
+        },
+        "per_prompt": {
+          "cookies on a plate": {
+            "iou": 0.222743,
+            "biou": 0.121653
+          },
+          "spoon handle": {
+            "iou": 0.052632,
+            "biou": 0.052632
+          }
+        },
+        "failure_subset_mean_iou": 0.137687,
+        "failure_subset_mean_biou": 0.087142
+      },
+      "prompt_debug": {
+        "cookies on a plate": {
+          "per_view_ids": [
+            {
+              "view_idx": 0,
+              "ids": [
+                62,
+                118
+              ]
+            },
+            {
+              "view_idx": 1,
+              "ids": [
+                12,
+                25,
+                62,
+                118
+              ]
+            },
+            {
+              "view_idx": 2,
+              "ids": [
+                62,
+                107,
+                118
+              ]
+            }
+          ],
+          "policy_selected_ids": {
+            "union_all_views": [
+              12,
+              25,
+              62,
+              107,
+              118
+            ],
+            "vote_ge2": [
+              62,
+              118
+            ],
+            "majority": [
+              62,
+              118
+            ]
+          }
+        },
+        "spoon handle": {
+          "per_view_ids": [
+            {
+              "view_idx": 0,
+              "ids": [
+                25,
+                59
+              ]
+            },
+            {
+              "view_idx": 1,
+              "ids": []
+            },
+            {
+              "view_idx": 2,
+              "ids": []
+            }
+          ],
+          "policy_selected_ids": {
+            "union_all_views": [
+              25,
+              59
+            ],
+            "vote_ge2": [],
+            "majority": []
+          }
+        }
+      },
+      "policies": {
+        "union_all_views": {
+          "full_scene": {
+            "overall_mean_iou": 0.70396,
+            "overall_mean_biou": 0.666324
+          },
+          "per_prompt": {
+            "cookies on a plate": {
+              "iou": 0.189792,
+              "biou": 0.094795
+            },
+            "spoon handle": {
+              "iou": 0.052632,
+              "biou": 0.052632
+            }
+          },
+          "failure_subset_mean_iou": 0.121212,
+          "failure_subset_mean_biou": 0.073714
+        },
+        "vote_ge2": {
+          "full_scene": {
+            "overall_mean_iou": 0.701991,
+            "overall_mean_biou": 0.663747
+          },
+          "per_prompt": {
+            "cookies on a plate": {
+              "iou": 0.222743,
+              "biou": 0.121653
+            },
+            "spoon handle": {
+              "iou": 0.0,
+              "biou": 0.0
+            }
+          },
+          "failure_subset_mean_iou": 0.111371,
+          "failure_subset_mean_biou": 0.060826
+        },
+        "majority": {
+          "full_scene": {
+            "overall_mean_iou": 0.701991,
+            "overall_mean_biou": 0.663747
+          },
+          "per_prompt": {
+            "cookies on a plate": {
+              "iou": 0.222743,
+              "biou": 0.121653
+            },
+            "spoon handle": {
+              "iou": 0.0,
+              "biou": 0.0
+            }
+          },
+          "failure_subset_mean_iou": 0.111371,
+          "failure_subset_mean_biou": 0.060826
+        }
+      }
+    }
+  }
+}

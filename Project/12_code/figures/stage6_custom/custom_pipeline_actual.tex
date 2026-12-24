@@ -1,0 +1,46 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{GoodGreen}{RGB}{22,163,74}
+\definecolor{WarnOrange}{RGB}{217,119,6}
+\definecolor{DeepBlue}{RGB}{30,64,175}
+\definecolor{SoftGray}{RGB}{71,85,105}
+\definecolor{LineGray}{RGB}{209,213,219}
+\definecolor{SoftBlue}{RGB}{234,242,255}
+\definecolor{SoftGreen}{RGB}{232,247,242}
+\definecolor{SoftAmber}{RGB}{255,244,223}
+
+\newcommand{\sub}[1]{{\scriptsize\textcolor{SoftGray}{#1}}}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=0.5cm and 0.7cm,
+    box/.style={rounded corners=4pt, draw=LineGray, line width=1pt, align=center,
+      font=\small, minimum height=1.3cm, text width=3.3cm, inner sep=5pt},
+    gate/.style={rounded corners=4pt, draw=GoodGreen, line width=1.1pt, align=center,
+      font=\small, fill=SoftGreen, minimum height=1.3cm, text width=3.3cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=3mm]}, draw=DeepBlue, line width=1.1pt}]
+
+  % Row 1 (left to right)
+  \node[box, fill=SoftBlue]  (a) {\textbf{Phone capture}\\ \sub{3 videos: top / high / low orbits}};
+  \node[box, fill=SoftBlue, right=of a] (b) {\textbf{Extract + blur filter}\\ \sub{217 $\to$ 213 sharp frames}};
+  \node[gate, right=of b] (c) {\textbf{COLMAP SfM}\\ \sub{213/213 reg., 0.7127\,px}};
+  \node[box, fill=SoftAmber, right=of c] (d) {\textbf{Red-can pseudo-labels}\\ \sub{deterministic HSV, 206/213}};
+
+  % Row 2 (right to left, below)
+  \node[box, fill=SoftGreen, below=1.1cm of d] (e) {\textbf{Local 10k training}\\ \sub{RTX 5070 Ti, PSNR 28.05\,dB}};
+  \node[box, fill=SoftGreen, left=of e] (f) {\textbf{Identity render}\\ \sub{365{,}305 grouped Gaussians}};
+  \node[box, fill=SoftBlue, left=of f] (g) {\textbf{Red-can 3D removal}\\ \sub{class id 1, threshold 0.3}};
+
+  \draw[arr] (a) -- (b);
+  \draw[arr] (b) -- (c);
+  \draw[arr] (c) -- (d);
+  \draw[arr] (d.south) -- ++(0,-0.55) -| (e.north);
+  \draw[arr] (e) -- (f);
+  \draw[arr] (f) -- (g);
+
+\end{tikzpicture}
+\end{document}
